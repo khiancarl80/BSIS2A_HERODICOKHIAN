@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Alfamart</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: #f5f5f5;
+      min-height: 100vh;
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      max-width: 1200px;
+      margin: auto;
+      position: relative;
+      z-index: 1;
+    }
+    .product {
+      background: white;
+      padding: 15px;
+      border-radius: 12px;
+      box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .product img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .buy-btn {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 10px 20px;
+      background: #e60000;
+      color: white;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .checkout, .order-success {
+      max-width: 500px;
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+      margin: 40px auto;
+      display: none;
+      text-align: center;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    .checkout h2, .order-success h2 {
+      text-align: center;
+      color: #e60000;
+    }
+    .btn {
+      background: #e60000;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+    }
+    .logout {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      padding: 12px 24px;
+      background: #e60000;
+      color: white;
+      border-radius: 8px;
+      font-weight: bold;
+      text-decoration: none;
+      box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <div style="text-align:center; padding:20px; background:white; box-shadow:0px 2px 6px rgba(0,0,0,0.1); position:relative; z-index:2;">
+    <img src="Alfamart-Emblem.png" alt="Logo" style="width:220px;">
+  </div>
+
+  <!-- PRODUCT PAGE -->
+  <div id="productPage" style="padding:30px;">
+    <div class="product-grid">
+      <div class="product"><img src="62ac0359c03f9.jpeg"><h3>Selecta Fortified Milk</h3><p style="color:#e60000;font-weight:bold;">₱45.00</p><a class="buy-btn" onclick="goToCheckout('Selecta Fortified Milk',45)">Buy Now</a></div>
+      <div class="product"><img src="1200_04498419_5449000110039_01.jpeg"><h3>Sprite</h3><p style="color:#e60000;font-weight:bold;">₱50.00</p><a class="buy-btn" onclick="goToCheckout('Sprite',50)">Buy Now</a></div>
+      <div class="product"><img src="coca-cola-1lt.jpg"><h3>Coca-Cola</h3><p style="color:#e60000;font-weight:bold;">₱50.00</p><a class="buy-btn" onclick="goToCheckout('Coca-Cola',50)">Buy Now</a></div>
+      <div class="product"><img src="e337b5d8c607ea2b3c02e4dd9de0a53a.jpg"><h3>Magic Sarap</h3><p style="color:#e60000;font-weight:bold;">₱40.00</p><a class="buy-btn" onclick="goToCheckout('Magic Sarap',40)">Buy Now</a></div>
+      <div class="product"><img src="362ad73b4015eb4d0d9e59f6bc8a52fb_large.png"><h3>Iodized Salt</h3><p style="color:#e60000;font-weight:bold;">₱65.00</p><a class="buy-btn" onclick="goToCheckout('Iodized Salt',65)">Buy Now</a></div>
+      <div class="product"><img src="731bf3e8c5e8140213b490e161ae39b4.jpg"><h3>Sugar</h3><p style="color:#e60000;font-weight:bold;">₱52.00</p><a class="buy-btn" onclick="goToCheckout('Sugar',52)">Buy Now</a></div>
+      <div class="product"><img src="5e7e80a677c241c1d6f4d679541d97db.jpg"><h3>Sinigang Mix</h3><p style="color:#e60000;font-weight:bold;">₱70.00</p><a class="buy-btn" onclick="goToCheckout('Sinigang Mix',70)">Buy Now</a></div>
+      <div class="product"><img src="Datu-Puti-Vinegar-1L-500x500.webp"><h3>Datu Puti Vinegar</h3><p style="color:#e60000;font-weight:bold;">₱48.00</p><a class="buy-btn" onclick="goToCheckout('Datu Puti Vinegar',48)">Buy Now</a></div>
+      <div class="product"><img src="Datu-Puti-Soy-Sauce-1000ML.webp"><h3>Datu Puti Soy Sauce</h3><p style="color:#e60000;font-weight:bold;">₱58.00</p><a class="buy-btn" onclick="goToCheckout('Datu Puti Soy Sauce',58)">Buy Now</a></div>
+      <div class="product"><img src="171584961716119583.jpeg"><h3>Argentina Corned Beef</h3><p style="color:#e60000;font-weight:bold;">₱62.00</p><a class="buy-btn" onclick="goToCheckout('Argentina Corned Beef',62)">Buy Now</a></div>
+      <div class="product"><img src="OIP.jpg"><h3>Nissin Cup Noodles</h3><p style="color:#e60000;font-weight:bold;">₱68.00</p><a class="buy-btn" onclick="goToCheckout('Nissin Cup Noodles',68)">Buy Now</a></div>
+      <div class="product"><img src="4c5d1948d8caa54a0eb5c47f8e354071.jpg"><h3>Lucky Me Pancit Canton</h3><p style="color:#e60000;font-weight:bold;">₱75.00</p><a class="buy-btn" onclick="goToCheckout('Lucky Me Pancit Canton',75)">Buy Now</a></div>
+    </div>
+  </div>
+
+  <!-- CHECKOUT PAGE -->
+  <div id="checkoutPage" class="checkout">
+    <h2>Checkout</h2>
+    <p><b>Item:</b> <span id="itemName"></span></p>
+    <p><b>Price:</b> ₱<span id="itemPrice"></span></p>
+    <form onsubmit="submitOrder(event)">
+      <label>Delivery Address:</label>
+      <input type="text" id="address" placeholder="Enter your address" required>
+      <label>Payment Method:</label>
+      <select id="payment" required>
+        <option value="">Select Payment Method</option>
+        <option value="Cash on Delivery">Cash on Delivery</option>
+        <option value="Online Payment">Online Payment</option>
+        <option value="Credit Card">Credit Card</option>
+        <option value="GCash">GCash</option>
+      </select>
+      <button type="submit" class="btn">Place Order</button>
+      <button type="button" class="btn" style="background:gray;margin-top:10px;" onclick="backToShop()">Back to Shop</button>
+    </form>
+  </div>
+
+  <!-- ORDER SUCCESS PAGE -->
+  <div id="successPage" class="order-success">
+    <h2>✅ Your order has been placed!</h2>
+    <p>Thank you for shopping at Alfamart.</p>
+    <button class="btn" onclick="backToShop()">Back to Shop</button>
+  </div>
+
+  <a href="index.html" class="logout">Logout</a>
+
+  <script>
+    function goToCheckout(name, price) {
+      document.getElementById("productPage").style.display = "none";
+      document.getElementById("checkoutPage").style.display = "block";
+      document.getElementById("itemName").textContent = name;
+      document.getElementById("itemPrice").textContent = price;
+    }
+
+    function backToShop() {
+      document.getElementById("checkoutPage").style.display = "none";
+      document.getElementById("successPage").style.display = "none";
+      document.getElementById("productPage").style.display = "block";
+    }
+
+    function submitOrder(event) {
+      event.preventDefault();
+      document.getElementById("checkoutPage").style.display = "none";
+      document.getElementById("successPage").style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
